@@ -34,3 +34,9 @@ The await keyword now pauses the execution of level3 (and consequently the main 
 Once the main flow resumes, console.log(5) and console.log(6) are executed synchronously.
 await level2() causes a brief microtask pause for the empty async function, after which console.log(7) is printed.
 Finally, level1() is called asynchronously, but since it is not awaited and contains no code, the script terminates.
+
+q5:
+Same as q4: console.log(4) runs, level3() is awaited, printing 1, 2, and 3 synchronously inside the Promise constructor executor, followed by console.log(5) and console.log(6).
+The difference from q4 is in the call to level2(). Here, it is called without the await.
+Because it is not awaited, level2() executes and instantly returns a resolved Promise, but the main execution thread does not yield control to the Microtask Queue.
+Instead, the script immediately and synchronously proceeds to the next line, printing console.log(7) in the exact same event loop tick as 6. While the printed characters match q4, the underlying mechanism here is synchronous.
